@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Red Rabbit Production OS</title>
+<meta name="description" content="Production OS for the Red Rabbit alternate-history espionage franchise — canonical source of truth, MCP-served, PR-mediated writes." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #f4ebd9;
+    --paper: #181715;
+    --dim: #8a847a;
+    --rule: #2a2825;
+    --rabbit: #c14a36;
+    --classified: #d6cdb8;
+    --hover: #e8d9b8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      radial-gradient(rgba(255,255,255,0.01) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  main { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 64px 32px 96px; }
+  header {
+    border-top: 4px double var(--rabbit);
+    border-bottom: 1px solid var(--rule);
+    padding: 48px 0 32px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 32px;
+  }
+  .stamp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rabbit);
+    border: 1.5px solid var(--rabbit);
+    padding: 4px 10px;
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 0.95;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  h1 .highlight { color: var(--rabbit); font-style: italic; font-weight: 400; }
+  .tagline {
+    font-size: 22px;
+    color: var(--dim);
+    margin: 0 0 8px;
+    max-width: 720px;
+    font-style: italic;
+  }
+  .meta-block {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+    line-height: 1.7;
+  }
+  .meta-block a { color: var(--classified); text-decoration: none; border-bottom: 1px dotted var(--dim); }
+  .meta-block a:hover { color: var(--hover); border-color: var(--hover); }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 32px;
+    margin: 64px 0 24px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    letter-spacing: -0.01em;
+  }
+  h2 .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--rabbit);
+    font-weight: 400;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+  h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px; margin: 32px 0 12px; }
+  p { max-width: 75ch; }
+  a { color: var(--classified); }
+  a:hover { color: var(--hover); }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: rgba(255,255,255,0.05);
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--hover);
+  }
+  pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: #0e0d0c;
+    border-left: 3px solid var(--rabbit);
+    padding: 16px 20px;
+    overflow-x: auto;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  /* Mermaid container — give the diagrams space + their own paper card */
+  .diagram {
+    background: #0e0d0c;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 32px 24px;
+    margin: 24px 0;
+    overflow-x: auto;
+  }
+  .diagram .mermaid { display: flex; justify-content: center; }
+  /* Status table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 32px;
+    font-size: 16px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    font-weight: 400;
+  }
+  td.state-shipped { color: var(--classified); }
+  td.state-flight { color: var(--rabbit); font-weight: 600; }
+  td.state-gated { color: var(--dim); }
+  /* Card grid for principles */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .principle {
+    border-left: 2px solid var(--rabbit);
+    padding: 4px 16px 8px;
+  }
+  .principle .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--rabbit);
+    letter-spacing: 0.14em;
+  }
+  .principle h4 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; margin: 4px 0 6px; }
+  .principle p { font-size: 14px; color: var(--dim); margin: 0; line-height: 1.55; }
+  /* IP boundary */
+  .ip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 24px 0;
+  }
+  .ip-card {
+    border: 1px solid var(--rule);
+    padding: 20px 24px;
+  }
+  .ip-card h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+  }
+  .ip-card.toolkit h4 { color: var(--classified); }
+  .ip-card.canon h4 { color: var(--rabbit); }
+  .ip-card p { font-size: 14px; color: var(--dim); margin: 0 0 8px; }
+  .ip-card ul { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: var(--ink); }
+  .ip-card li { margin: 2px 0; }
+  footer {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 4px double var(--rabbit);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+    text-transform: uppercase;
+    text-align: center;
+  }
+  footer .rabbit { color: var(--rabbit); }
+  @media (max-width: 720px) {
+    main { padding: 32px 20px 64px; }
+    header { grid-template-columns: 1fr; }
+    .meta-block { text-align: left; }
+    .ip-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <span class="stamp">Classified · Production OS</span>
+      <h1>Red Rabbit<br><span class="highlight">Production OS</span></h1>
+      <p class="tagline">A canonical source of truth for an alternate-history espionage franchise — served to writers through chat and a web CMS, with every canon mutation flowing through a reviewable PR.</p>
+    </div>
+    <div class="meta-block">
+      <div>Status · v1.1 ontology · writer-mgmt Phase 1 in flight</div>
+      <div>Repo · <a href="https://github.com/Blue-Crest-Pictures/operation_red_rabbit">github.com/Blue-Crest-Pictures/operation_red_rabbit</a></div>
+      <div>Hosted MCP · <code>operation-red-rabbit-cms.vercel.app</code></div>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">§ 01</span>Mission</h2>
+    <p><strong>Mike Rotchadl</strong> creates the Red Rabbit universe. <strong>Justin Stottlemyer</strong> builds the production OS that lets him do it without ever touching a terminal, a JSON file, or a schema definition. Constitution Principle II is load-bearing: <em>creative users live behind a writer-friendly surface; engineering ugliness stays on the engineering side of the boundary.</em></p>
+    <p>The system is opinionated about how canon evolves: AI proposes, humans dispose. Every mutation — a new character, an edited story arc, a role grant — opens a pull request against the canon repo. Merges are explicit. Rollback is a single revert.</p>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="num">P · I</div>
+        <h4>Canon is the source of truth</h4>
+        <p>Every agent and product derives from a single, versioned canon. Deprecated ideas are archived, not deleted.</p>
+      </div>
+      <div class="principle">
+        <div class="num">P · II</div>
+        <h4>Writer UX is non-negotiable</h4>
+        <p>Zero terminal, zero JSON, zero schema. Engineering ugliness lives behind a writer-friendly surface.</p>
+      </div>
+      <div class="principle">
+        <div class="num">P · III</div>
+        <h4>Grounded realism over confident recall</h4>
+        <p>Real-world claims must trace to a retrieval source. Ungrounded "training data advice" is a failure mode.</p>
+      </div>
+      <div class="principle">
+        <div class="num">P · IV</div>
+        <h4>Human-in-the-loop on consequential acts</h4>
+        <p>Major canon changes, access grants, outreach sends, and schedule commits all require explicit confirmation.</p>
+      </div>
+      <div class="principle">
+        <div class="num">P · V</div>
+        <h4>Ship lightest viable first</h4>
+        <p>Commoditized backends (Drive, Obsidian, Claude Desktop) before custom code. Every spec must justify deviation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">§ 02</span>Architecture</h2>
+    <p>The system has two write surfaces and two MCP transports, all terminating in a single canon-core write engine. The architecture is symmetric on purpose: contract drift between advertisement and enforcement is impossible by construction.</p>
+
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart TB
+  subgraph mike["Mike's Mac"]
+    desktop["Claude Desktop"]
+    stdio["stdio MCP server<br/>packages/mcp-server"]
+    desktop -->|local Node| stdio
+  end
+
+  subgraph browser["Browser (Mike or Justin)"]
+    cms_form["CMS form harness<br/>/canon/[type]/new + /edit<br/>/admin/writers"]
+  end
+
+  subgraph vercel["Vercel — operation-red-rabbit-cms"]
+    cms_app["Next.js CMS<br/>apps/cms"]
+    api_propose["/api/canon/propose-change<br/>Pages Router"]
+    server_action["proposeChangeAction<br/>Server Action"]
+    hosted_mcp["Hosted MCP<br/>/api/mcp<br/>OAuth + bearer"]
+    kv[("Upstash KV<br/>roles · audit · rate-limit · sessions")]
+    cms_app -.-> api_propose
+    cms_app -.-> server_action
+    api_propose --> kv
+    hosted_mcp --> kv
+  end
+
+  subgraph engine["Canon engine — packages/"]
+    schema["@redrabbit/schema<br/>zod + .describe()"]
+    canon_core["@redrabbit/canon-core<br/>proposeChange + find_conflicts"]
+    mcp_server["@redrabbit/mcp-server<br/>tools + RBAC + roles cache"]
+    indexer["@redrabbit/index<br/>SQLite mirror"]
+    schema --> canon_core
+    schema --> mcp_server
+    canon_core --> mcp_server
+  end
+
+  subgraph github["GitHub"]
+    canon_repo[("operation_red_rabbit<br/>canon/ + .mcp/roles.yml")]
+    gh_app["GitHub App<br/>write credential"]
+  end
+
+  cms_form -->|HTTPS · cookie + CSRF| api_propose
+  cms_form -.->|RSC form action| server_action
+  desktop -.->|claude.ai web| hosted_mcp
+
+  stdio --> mcp_server
+  hosted_mcp --> mcp_server
+  api_propose --> canon_core
+  server_action --> canon_core
+  canon_core -->|Octokit + GH App| gh_app
+  gh_app -->|writes branch + PR| canon_repo
+  canon_repo -->|reads .md| canon_core
+  canon_repo -->|nightly index| indexer
+  indexer -.->|local lookups| mcp_server
+
+  classDef writer fill:#1e1a17,stroke:#c14a36,color:#f4ebd9
+  classDef cloud fill:#1c1815,stroke:#8a847a,color:#f4ebd9
+  classDef code fill:#1a1817,stroke:#d6cdb8,color:#f4ebd9
+  classDef store fill:#1a1614,stroke:#c14a36,color:#f4ebd9
+  class mike,browser writer
+  class vercel cloud
+  class engine code
+  class github store
+      </pre>
+    </div>
+
+    <h3>Two write surfaces, one engine</h3>
+    <p>Both <code>/api/canon/propose-change</code> (Pages Router, called from the form harness) and <code>proposeChangeAction</code> (App Router Server Action) compose the same <code>proposeChange()</code> in <code>@redrabbit/canon-core</code>. They differ in caller fit:</p>
+    <ul>
+      <li><strong>Pages Router endpoint</strong> — adds explicit CSRF (double-submit cookie), per-request fresh <code>getRoles()</code>, slug-collision pre-check, 9-second <code>AbortController</code>-plumbed timeout cap, and audit logging. Used by client-direct callers.</li>
+      <li><strong>Server Action</strong> — integrates with <code>revalidatePath()</code> and the <code>ActionResult&lt;T&gt;</code> envelope. Used by React Server Components.</li>
+    </ul>
+
+    <h3>Two MCP transports, one server package</h3>
+    <p>The <code>NEW_V1_1_ENTITY_TYPES</code> Set in <code>packages/mcp-server/src/tools/write.ts</code> is the single source of truth for which entity types are blocked from chat-based writes. Both transports inherit; <code>server_info</code> advertises the same Set so the contract cannot drift from runtime enforcement.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">§ 03</span>Pipeline</h2>
+    <p>Specs land before code lands. The pipeline is six stages from intent to merged PR, with explicit review gates between each. Artifacts persist at <code>docs/specs/&lt;feature&gt;/{spec,review,plan,check}.md</code>.</p>
+
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart LR
+  spec["/spec<br/>Q&amp;A → spec.md"] --> review["/spec-review<br/>6 PRD agents → review.md"]
+  review --> plan["/plan<br/>6 design agents → plan.md"]
+  plan --> check["/check<br/>5 plan reviewers → check.md"]
+  check --> build["/build<br/>parallel agents<br/>wave-based execution"]
+  build --> codereview["/code-review<br/>5 Sonnet + Codex<br/>→ PR comment"]
+
+  classDef stage fill:#1e1a17,stroke:#c14a36,color:#f4ebd9
+  class spec,review,plan,check,build,codereview stage
+      </pre>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">§ 04</span>Status</h2>
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>State</th><th>Reference</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Canon ontology v1.1</td><td class="state-shipped">Shipped</td><td>PRs #22 – #25</td></tr>
+        <tr><td>MCP-on-Vercel — Phase A + B</td><td class="state-shipped">Shipped</td><td>PRs #4 – #21</td></tr>
+        <tr><td>Writer-management — Phase 1</td><td class="state-flight">In flight</td><td>PR #27</td></tr>
+        <tr><td>Writer-management — Phase 2</td><td class="state-gated">Gated</td><td>FEATURE_EPISODE_FEATURE_AUTHORING</td></tr>
+        <tr><td>Canon ontology v1.2 (required-flip)</td><td class="state-gated">Gated</td><td>≥ 80 % authoring threshold</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">§ 05</span>IP boundary</h2>
+    <p>The repository is a single tree with two ownership boundaries. Toolkit code is portable consultant IP; canon content is the creator's IP under all rights reserved.</p>
+    <div class="ip-grid">
+      <div class="ip-card toolkit">
+        <h4>Toolkit · MIT</h4>
+        <p>Justin Stottlemyer's reusable infrastructure, with extract-to-separate-repo rights.</p>
+        <ul>
+          <li><code>packages/</code></li>
+          <li><code>apps/</code></li>
+        </ul>
+      </div>
+      <div class="ip-card canon">
+        <h4>Canon · All Rights Reserved</h4>
+        <p>Mike Rotchadl's creative IP. Stays with Mike if the toolkit is ever extracted.</p>
+        <ul>
+          <li><code>canon/</code></li>
+          <li><code>inbox/</code></li>
+          <li><code>tests/fixtures/</code></li>
+          <li><code>cms-config.yml</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">§ 06</span>Stack</h2>
+    <pre><code>operation_red_rabbit/
+├── packages/                   Toolkit (MIT)
+│   ├── schema/                 zod entity schemas + .describe() registry
+│   ├── canon-core/             octokit-backed read/write + find_conflicts
+│   ├── mcp-server/             MCP SDK transport + hosted-server.ts + KV cache
+│   ├── index/                  SQLite indexer + ALL_ENTITY_TYPES + edge classes
+│   ├── extractor/              AI script-extraction (Anthropic-backed)
+│   ├── fountain/               Fountain-format script parser
+│   ├── actions/                GitHub Actions integrations
+│   ├── pr-body/                PR humanizer (one title per entity type)
+│   ├── demo/                   Stub canon for tests + dev
+│   └── testing/                Shared vitest helpers
+├── apps/
+│   ├── cms/                    Next.js 14 — CMS + hosted MCP route
+│   └── cli/                    Local dev CLIs
+├── canon/                      Mike's IP — markdown one-file-per-entity
+├── docs/specs/                 Pipeline artifacts per feature
+└── docs/runbooks/              Operational procedures</code></pre>
+  </section>
+
+  <section>
+    <h2><span class="num">§ 07</span>References</h2>
+    <ul>
+      <li><a href="https://github.com/Blue-Crest-Pictures/operation_red_rabbit/blob/main/docs/specs/constitution.md">Constitution v1.0</a> — five core principles</li>
+      <li><a href="https://github.com/Blue-Crest-Pictures/operation_red_rabbit/blob/main/docs/specs/_backlog.md">Spec backlog</a> — durable cross-spec carry-over</li>
+      <li><a href="https://github.com/Blue-Crest-Pictures/operation_red_rabbit/blob/main/CANON_OWNERSHIP.md">CANON_OWNERSHIP.md</a> — IP ownership, dispute resolution, recovery</li>
+      <li><a href="https://github.com/Blue-Crest-Pictures/operation_red_rabbit/blob/main/TOOLKIT_LICENSE.md">TOOLKIT_LICENSE.md</a> — MIT terms + file-level classification</li>
+      <li><a href="https://github.com/Blue-Crest-Pictures/operation_red_rabbit/blob/main/CLAUDE.md">CLAUDE.md</a> — codebase + workflow conventions for Claude Code agents</li>
+      <li><a href="https://github.com/Blue-Crest-Pictures/operation_red_rabbit/pull/27">PR #27</a> — writer-management Phase 1 (live)</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span class="rabbit">★</span> &nbsp; Red Rabbit Production OS &nbsp; · &nbsp; Toolkit MIT &nbsp; · &nbsp; Canon ARR &nbsp; · &nbsp; <span class="rabbit">★</span>
+  </footer>
+</main>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    themeVariables: {
+      background: "#0e0d0c",
+      primaryColor: "#1e1a17",
+      primaryTextColor: "#f4ebd9",
+      primaryBorderColor: "#c14a36",
+      lineColor: "#8a847a",
+      secondaryColor: "#1c1815",
+      tertiaryColor: "#1a1817",
+      fontFamily: "JetBrains Mono, monospace",
+      fontSize: "13px"
+    },
+    flowchart: { htmlLabels: true, curve: "basis", padding: 20 }
+  });
+</script>
+</body>
+</html>
