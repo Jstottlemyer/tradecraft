@@ -353,6 +353,18 @@ flowchart TB
 
     <h3>Two MCP transports, one server package</h3>
     <p>The <code>NEW_V1_1_ENTITY_TYPES</code> Set in <code>packages/mcp-server/src/tools/write.ts</code> is the single source of truth for which entity types are blocked from chat-based writes. Both transports inherit; <code>server_info</code> advertises the same Set so the contract cannot drift from runtime enforcement.</p>
+
+    <h3>Standing automation</h3>
+    <p>Two always-on systems run without human intervention between canon edits and PR merge.</p>
+    <p><strong>Structural conflict detection</strong> — every proposed canon change runs <code>findStructuralConflicts()</code> in <code>@redrabbit/canon-core</code> before the PR is openable. Six check categories:</p>
+    <ul>
+      <li><code>missing_block</code> — a scene references a block that does not exist in the repo</li>
+      <li><code>missing_block_in_season</code> / <code>orphan_block</code> / <code>duplicate_block_membership</code> — block↔season membership must be bijective</li>
+      <li><code>evolution_chronology</code> — character relationship timelines are checked for ordering; intentional flashback structure surfaces as a soft warning, not a hard block</li>
+      <li><code>block_ordering_drift</code> — each block's <code>ordinal</code> integer must agree with its season's <code>blocks[]</code> array order; drift is flagged before merge</li>
+    </ul>
+    <p>Both the hosted MCP and the CMS Server Action invoke the same engine — what chat warns about and what the form warns about cannot diverge.</p>
+    <p><strong>60-second canon pulse</strong> — a Vercel cron polls the canon repo's HEAD SHA every minute. On mismatch it increments a KV generation counter. All relationship-map clients key cache reads to <code>mcp:relmap:g&lt;N&gt;</code> — the moment a PR merges, the next cron tick invalidates the stale map and forces a fresh compute on the following request. Sub-90-second freshness with no webhook surface.</p>
   </section>
 
   <section>
