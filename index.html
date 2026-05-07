@@ -232,10 +232,10 @@
     <div>
       <span class="stamp">Classified · Production OS</span>
       <h1>Red Rabbit<br><span class="highlight">Production OS</span></h1>
-      <p class="tagline">A canonical source of truth for an alternate-history espionage franchise — served to writers through chat and a web CMS, with every canon mutation flowing through a reviewable PR.</p>
+      <p class="tagline">A canonical source of truth for an alternate-history espionage franchise — screenplay extraction, relationship mapping, writer management, and a web CMS, with every canon mutation flowing through a reviewable PR.</p>
     </div>
     <div class="meta-block">
-      <div>Status · v1.1 ontology · writer-mgmt Phase 1 in flight</div>
+      <div>Status · v1.1 ontology · episode authoring · script extraction live</div>
       <div>Repo · <a href="https://github.com/Blue-Crest-Pictures/operation_red_rabbit">github.com/Blue-Crest-Pictures/operation_red_rabbit</a></div>
       <div>Hosted MCP · <code>operation-red-rabbit-cms.vercel.app</code></div>
     </div>
@@ -243,7 +243,7 @@
 
   <section>
     <h2><span class="num">§ 01</span>Mission</h2>
-    <p><strong>Mike Rotchadl</strong> creates the Red Rabbit universe. <strong>Justin Stottlemyer</strong> builds the production OS that lets him do it without ever touching a terminal, a JSON file, or a schema definition. Constitution Principle II is load-bearing: <em>creative users live behind a writer-friendly surface; engineering ugliness stays on the engineering side of the boundary.</em></p>
+    <p>A creator builds the Red Rabbit universe. An infrastructure engineer builds the production OS that lets them do it without ever touching a terminal, a JSON file, or a schema definition. Constitution Principle II is load-bearing: <em>creative users live behind a writer-friendly surface; engineering ugliness stays on the engineering side of the boundary.</em></p>
     <p>The system is opinionated about how canon evolves: AI proposes, humans dispose. Every mutation — a new character, an edited story arc, a role grant — opens a pull request against the canon repo. Merges are explicit. Rollback is a single revert.</p>
 
     <div class="principles">
@@ -383,8 +383,10 @@ flowchart LR
       <tbody>
         <tr><td>Canon ontology v1.1</td><td class="state-shipped">Shipped</td><td>PRs #22 – #25</td></tr>
         <tr><td>MCP-on-Vercel — Phase A + B</td><td class="state-shipped">Shipped</td><td>PRs #4 – #21</td></tr>
-        <tr><td>Writer-management — Phase 1</td><td class="state-flight">In flight</td><td>PR #27</td></tr>
-        <tr><td>Writer-management — Phase 2</td><td class="state-gated">Gated</td><td>FEATURE_EPISODE_FEATURE_AUTHORING</td></tr>
+        <tr><td>Writer-management — Phase 1</td><td class="state-shipped">Shipped</td><td>PR #27</td></tr>
+        <tr><td>Canon relationship map</td><td class="state-shipped">Shipped</td><td>PR #33</td></tr>
+        <tr><td>Episode / feature authoring</td><td class="state-shipped">Shipped</td><td>PR #35 + main</td></tr>
+        <tr><td>Script extraction + MCP setup page</td><td class="state-shipped">Shipped</td><td>main</td></tr>
         <tr><td>Canon ontology v1.2 (required-flip)</td><td class="state-gated">Gated</td><td>≥ 80 % authoring threshold</td></tr>
       </tbody>
     </table>
@@ -396,7 +398,7 @@ flowchart LR
     <div class="ip-grid">
       <div class="ip-card toolkit">
         <h4>Toolkit · MIT</h4>
-        <p>Justin Stottlemyer's reusable infrastructure, with extract-to-separate-repo rights.</p>
+        <p>Reusable infrastructure toolkit, with extract-to-separate-repo rights.</p>
         <ul>
           <li><code>packages/</code></li>
           <li><code>apps/</code></li>
@@ -404,7 +406,7 @@ flowchart LR
       </div>
       <div class="ip-card canon">
         <h4>Canon · All Rights Reserved</h4>
-        <p>Mike Rotchadl's creative IP. Stays with Mike if the toolkit is ever extracted.</p>
+        <p>Creator's creative IP. Stays with the creator if the toolkit is ever extracted.</p>
         <ul>
           <li><code>canon/</code></li>
           <li><code>inbox/</code></li>
